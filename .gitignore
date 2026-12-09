@@ -1,3 +1,7 @@
 __pycache__/
 .venv/
 *.pyc
+
+# Vos donnees reelles et leurs resultats restent sur votre PC (jamais sur GitHub)
+resultats/
+donnees_reelles/

@@ -1,7 +1,7 @@
 # Tableau de bord Power BI — PRÉVISION++
 
-Source : `outputs/prevision_plus_plus.xlsx` (Accueil > Obtenir des données > Classeur Excel).
-Tables à charger : `backtest`, `kpi_par_produit`, `ecarts_significatifs`, `causes_ecarts`, `alertes`, `prevision_13_semaines`, `historique`, `produits`, `qualite_donnees`.
+Source : `outputs/prevision_plus_plus.xlsx` pour la démonstration, ou `resultats/prevision_plus_plus.xlsx` pour vos propres données (Accueil > Obtenir des données > Classeur Excel). Après un nouveau calcul, il suffit de cliquer sur **Actualiser** dans Power BI.
+Tables à charger : `backtest`, `kpi_par_produit`, `ecarts_significatifs`, `causes_ecarts`, `alertes`, `prevision_13_semaines` (le nombre suit l'option `--horizon`), `historique`, `produits`, `qualite_donnees`.
 
 ## Modèle de données
 - `produits[code_produit]` (1) → (*) `backtest`, `historique`, `prevision_13_semaines`, `alertes`, `ecarts_significatifs`.

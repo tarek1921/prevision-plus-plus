@@ -47,7 +47,7 @@ Projet de **Demand Planning** de bout en bout. Il prévoit les ventes hebdomadai
 
 ![Causes des écarts](outputs/causes_ecarts.png)
 
-## Lancer le projet
+## Lancer le projet (démonstration)
 
 ```bash
 pip install -r requirements.txt
@@ -55,12 +55,45 @@ python src/generer_donnees.py   # crée data/*.csv
 python src/pipeline.py          # crée outputs/*.csv, .xlsx, .png
 ```
 
+## Utiliser vos propres données
+
+Le programme fonctionne aussi sur de vraies ventes : un export de caisse, d'ERP ou un fichier Excel tenu à la main.
+
+1. **Préparez un fichier** Excel ou CSV avec au minimum 3 colonnes : `date`, `produit`, `quantite`. Une ligne par vente, par jour ou par semaine : le programme regroupe lui-même par semaine. Les noms de colonnes courants sont reconnus (Date, Jour, Article, Code, SKU, Qté, Quantité, Ventes…).
+   Pour partir d'un modèle :
+   ```bash
+   python src/pipeline.py --modele      # crée modele_mes_donnees.xlsx
+   ```
+   Feuilles facultatives : `produits` (libellé, date de lancement), `promotions` (produit, date_debut, date_fin, remise) et `ruptures` (produit, date). Plus vous renseignez de promotions, plus la régression est précise.
+2. **Lancez** :
+   ```bash
+   python src/pipeline.py --fichier donnees_reelles/mes_ventes.xlsx
+   ```
+   Sous Windows, vous pouvez aussi **glisser le fichier sur `lancer_prevision.bat`**.
+3. **Résultats** dans `resultats/` : le même classeur Excel, les mêmes CSV et graphiques que la démonstration, prêts pour Power BI.
+
+Options : `--horizon 8` (semaines à prévoir, 13 par défaut), `--test 13` (semaines de backtest), `--top 50` (les 50 produits les plus vendus seulement), `--sorties autre_dossier`.
+
+Ce que le programme gère automatiquement :
+- dates au format JJ/MM/AAAA ;
+- semaine en cours incomplète, retirée de l'analyse ;
+- semaines sans vente, comptées comme 0 ;
+- doublons et valeurs négatives ;
+- produits récents, détectés comme lancements ;
+- Ramadan de 2019 à 2030.
+
+Il faut au moins 12 semaines d'historique. Avec 2 ans ou plus, la saisonnalité est bien captée.
+
+> **Confidentialité** : les dossiers `donnees_reelles/` et `resultats/` sont exclus de Git (`.gitignore`). Les données d'un client ou d'un employeur ne partent donc jamais sur GitHub.
+
 ## Structure
 
 ```
 data/       ventes_hebdo, promotions, calendrier (Ramadan), produits
-src/        generer_donnees.py, pipeline.py
-outputs/    CSV + Excel pour Power BI, graphiques PNG
+src/        generer_donnees.py, pipeline.py, chargement.py (lecture de vos fichiers)
+outputs/    résultats de la démonstration (CSV + Excel pour Power BI, graphiques PNG)
+resultats/  résultats sur VOS données (non publié)
+lancer_prevision.bat   lanceur Windows (glisser-déposer un fichier)
 powerbi/    guide de construction du tableau de bord et mesures DAX
 ```
 
