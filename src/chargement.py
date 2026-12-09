@@ -29,6 +29,10 @@ RAMADAN = [
     ("2029-01-16", "2029-02-14"), ("2030-01-06", "2030-02-04"),
 ]
 
+class ErreurDonnees(Exception):
+    """Problème dans les données fournies (message lisible par l'utilisateur)."""
+
+
 SYNONYMES = {
     "date": ["date", "jour", "semaine", "date_vente", "week", "day", "periode"],
     "produit": ["produit", "code_produit", "article", "code_article", "sku", "code",
@@ -57,10 +61,10 @@ def _colonnes(df: pd.DataFrame, voulues, feuille: str, facultatives=()) -> pd.Da
         if trouve is not None:
             renom[trouve] = cible
         elif cible in voulues:
-            raise SystemExit(
-                f"\n[ERREUR] Feuille « {feuille} » : colonne « {cible} » introuvable.\n"
-                f"Colonnes présentes : {list(df.columns)}\n"
-                f"Noms acceptés : {SYNONYMES[cible]}\n")
+            raise ErreurDonnees(
+                f"Feuille « {feuille} » : colonne « {cible} » introuvable. "
+                f"Colonnes présentes : {', '.join(map(str, df.columns))}. "
+                f"Noms acceptés : {', '.join(SYNONYMES[cible])}.")
     return df.rename(columns=renom)[[c for c in list(voulues) + list(facultatives)
                                      if c in renom.values()]]
 
@@ -78,22 +82,31 @@ def part_ramadan(semaines) -> np.ndarray:
                      for s in semaines])
 
 
-def charger_fichier(chemin: Path):
-    """Renvoie (ventes_hebdo, promos_hebdo, produits, calendrier, notes)."""
-    chemin = Path(chemin)
-    if not chemin.exists():
-        raise SystemExit(f"\n[ERREUR] Fichier introuvable : {chemin}\n")
+def charger_fichier(source, nom: str | None = None):
+    """Lit un chemin ou un fichier envoyé (BytesIO + nom).
+    Renvoie (ventes_hebdo, promos_hebdo, produits, calendrier, notes, stats)."""
+    if isinstance(source, (str, Path)):
+        source = Path(source)
+        if not source.exists():
+            raise ErreurDonnees(f"Fichier introuvable : {source}")
+        nom = source.name
+    nom = nom or "fichier.xlsx"
     notes = []
 
-    if chemin.suffix.lower() in (".xlsx", ".xlsm", ".xls"):
-        feuilles = {_norme(k): v for k, v in pd.read_excel(chemin, sheet_name=None).items()}
-        if "ventes" not in feuilles:
-            premiere = next(iter(feuilles))
-            notes.append(f"Pas de feuille « ventes » : la feuille « {premiere} » est utilisée.")
-            feuilles["ventes"] = feuilles[premiere]
-    else:
-        brut = pd.read_csv(chemin, sep=None, engine="python", encoding_errors="replace")
-        feuilles = {"ventes": brut}
+    try:
+        if Path(nom).suffix.lower() in (".xlsx", ".xlsm", ".xls"):
+            feuilles = {_norme(k): v for k, v in pd.read_excel(source, sheet_name=None).items()}
+            if "ventes" not in feuilles:
+                candidates = [k for k in feuilles if k not in ("lisez_moi", "produits", "promotions", "ruptures")]
+                premiere = candidates[0] if candidates else next(iter(feuilles))
+                notes.append(f"Pas de feuille « ventes » : la feuille « {premiere} » est utilisée.")
+                feuilles["ventes"] = feuilles[premiere]
+        else:
+            feuilles = {"ventes": pd.read_csv(source, sep=None, engine="python", encoding_errors="replace")}
+    except ErreurDonnees:
+        raise
+    except Exception as e:
+        raise ErreurDonnees(f"Impossible de lire le fichier « {nom} » : {e}")
 
     # --- ventes -> semaines (lundi)
     v = _colonnes(feuilles["ventes"], ["date", "produit", "quantite"], "ventes")
@@ -132,6 +145,8 @@ def charger_fichier(chemin: Path):
         zeros += int(absentes.sum())
         s[absentes] = 0
         complet.append(pd.DataFrame({"semaine": idx, "code_produit": p, "ventes": s.to_numpy()}))
+    if not complet:
+        raise ErreurDonnees("Aucune vente exploitable dans le fichier (vérifiez les dates et les quantités).")
     ventes = pd.concat(complet, ignore_index=True)
     if zeros:
         notes.append(f"{zeros} semaine(s) sans aucune vente remplies par 0.")

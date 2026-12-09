@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 *.pyc
 
-# Vos donnees reelles et leurs resultats restent sur votre PC (jamais sur GitHub)
+# Vos donnees reelles, leurs resultats et l'historique restent sur votre PC (jamais sur GitHub)
 resultats/
 donnees_reelles/
+prevision.db

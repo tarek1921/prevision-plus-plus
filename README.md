@@ -1,36 +1,82 @@
-# PRÉVISION++ — Prévision de la demande et pilotage S&OP
+# PRÉVISION++ — Prévision de la demande et Demand Review (S&OP)
 
-Projet de **Demand Planning** de bout en bout. Il prévoit les ventes hebdomadaires de 10 références de boissons, compare trois modèles, suit la **Forecast Accuracy** et le **Forecast Bias**, explique les écarts entre prévu et réel, puis produit des alertes de risques et d'opportunités pour une réunion **Demand Review**.
+**PRÉVISION++** est une application de **Demand Planning**. On importe un fichier de ventes, et l'application :
+- compare trois modèles de prévision ;
+- mesure la **Forecast Accuracy** et le **Forecast Bias** ;
+- explique les écarts entre prévu et réel ;
+- signale les risques et les opportunités ;
+- permet de valider une **prévision consensus** en Demand Review.
 
-> Les données sont **synthétiques**. Elles simulent un distributeur de boissons en Algérie, avec la saisonnalité estivale, le **Ramadan à dates mobiles**, les promotions, un lancement produit et des ruptures de stock. Aucune donnée d'entreprise réelle n'est utilisée.
+Elle fonctionne sur de vraies données (export de caisse, d'ERP ou fichier Excel) et sur un jeu de démonstration intégré.
 
-![Prévu vs réel](outputs/prevu_vs_reel.png)
+![Vue d'ensemble](docs/apercu_ensemble.png)
 
-## Ce que fait le projet
+## Lancer l'application
 
-| Étape | Question métier | Fichier de sortie |
-|---|---|---|
-| 1. Qualité des données | Les données de planification sont-elles fiables ? | `qualite_donnees.csv` |
-| 2. Prévisions (3 modèles) | Quelle sera la demande ? | `backtest.csv`, `prevision_13_semaines.csv` |
-| 3. KPI | Nos prévisions sont-elles justes et non biaisées ? | `kpi_par_modele.csv`, `kpi_par_produit.csv`, `kpi_par_mois.csv` |
-| 4. Analyse des écarts | Pourquoi le réel s'écarte-t-il du prévu ? | `ecarts_significatifs.csv`, `causes_ecarts.csv` |
-| 5. Alertes | Quels risques et opportunités remonter en Demand Review ? | `alertes.csv` |
-| 6. Tableau de bord | Comment le présenter ? | `prevision_plus_plus.xlsx` + [guide Power BI](powerbi/GUIDE_POWERBI.md) |
+**Sous Windows :** double-cliquez sur **`Lancer PREVISION++.bat`**. La première fois, les composants s'installent tout seuls (quelques minutes). L'application s'ouvre ensuite dans le navigateur à l'adresse `http://localhost:8501`. Laissez la fenêtre noire ouverte pendant l'utilisation.
+
+**Autres systèmes :**
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Prérequis : Python 3.10 ou plus récent ([python.org](https://www.python.org/downloads/), cocher « Add python.exe to PATH »).
+
+## Utilisation
+
+1. **Données** (menu de gauche) : importez votre fichier Excel ou CSV, ou choisissez *Données de démonstration*.
+2. **Paramètres** : nombre de semaines à prévoir, semaines de test et seuils d'alerte.
+3. **Lancer la prévision**, puis parcourez les onglets :
+
+| Onglet | Contenu |
+|---|---|
+| Vue d'ensemble | Accuracy, Bias, comparaison des modèles, accuracy par mois, synthèse par produit |
+| Prévu vs réel | Historique, prévisions des 3 modèles sur la période de test, prévision future, par produit |
+| Écarts | Semaines à fort écart et leur cause probable : rupture, promotion, Ramadan, lancement… |
+| Demand Review | Alertes ; ajustement de la prévision par produit, avec commentaire, puis validation du consensus |
+| Qualité des données | Doublons, valeurs manquantes ou négatives, ruptures corrigées |
+| Historique | Analyses passées et prévisions validées (base SQLite locale) |
+| Exports | Classeur Excel complet pour Excel ou Power BI, prévision en CSV |
+
+![Prévu vs réel](docs/apercu_produit.png)
+
+### Format du fichier
+Minimum 3 colonnes : `date`, `produit`, `quantite`, avec une ligne par vente, par jour ou par semaine. Les noms courants sont reconnus (Date, Jour, Article, Code, SKU, Qté, Quantité, Ventes…). Un modèle Excel est téléchargeable depuis l'application.
+
+Feuilles facultatives :
+- `produits` : libellé, date de lancement ;
+- `promotions` : produit, date_debut, date_fin, remise ;
+- `ruptures` : produit, date.
+
+Renseigner les promotions améliore nettement la précision.
+
+L'application gère automatiquement :
+- le regroupement par semaine ;
+- la semaine en cours incomplète ;
+- les semaines sans vente ;
+- les doublons et les valeurs négatives ;
+- la détection des lancements ;
+- le Ramadan de 2019 à 2030.
+
+Il faut au moins 12 semaines d'historique. Avec 2 ans ou plus, la saisonnalité est bien captée.
 
 ## Méthode
 
-**Nettoyage.** Le pipeline supprime les doublons. Les valeurs négatives (erreurs de saisie) et manquantes sont interpolées. Les semaines de **rupture de stock** sont remplacées par une estimation de la *demande non contrainte*, parce qu'une vente perdue n'est pas une baisse de la demande.
+**Nettoyage.** Les ruptures de stock sont remplacées par une estimation de la *demande non contrainte* : une vente perdue n'est pas une baisse de la demande.
 
-**Modèles comparés**, avec un backtest sur les 26 dernières semaines (apprentissage sur le passé, test sur des semaines jamais vues) :
+**Modèles**, testés en backtest sur les dernières semaines (apprentissage sur le passé, test sur des semaines jamais vues). Le plus juste est retenu pour chaque produit :
 1. **Naïf saisonnier** : même semaine l'an dernier. C'est la référence à battre.
-2. **Holt-Winters** : lissage exponentiel avec tendance amortie et saisonnalité de 52 semaines.
-3. **Régression** (Ridge sur log-ventes) : tendance, saisonnalité de Fourier, part de Ramadan dans la semaine, **remise promotionnelle planifiée**, creux post-promo et courbe de montée en charge des nouveaux produits. Ces variables représentent l'information commerciale (promos, lancements, calendrier) qu'on intègre à la prévision statistique.
+2. **Holt-Winters** : lissage exponentiel, tendance amortie, saisonnalité de 52 semaines.
+3. **Régression** (Ridge sur log-ventes) : tendance, saisonnalité de Fourier, Ramadan, remises promotionnelles planifiées, creux post-promo, montée en charge des nouveaux produits.
 
 **Indicateurs.**
-- Forecast Accuracy = 1 − WMAPE = 1 − Σ|Prévu − Réel| / Σ Réel
-- Forecast Bias = Σ(Prévu − Réel) / Σ Réel. Positif = surprévision (risque de surstock), négatif = sous-prévision (risque de rupture).
+- Forecast Accuracy = 1 − Σ|Prévu − Réel| / Σ Réel
+- Forecast Bias = Σ(Prévu − Réel) / Σ Réel. Positif = surprévision (surstock), négatif = sous-prévision (rupture).
 
-## Résultats
+## Résultats sur les données de démonstration
+
+Les données de démonstration sont **synthétiques**. Elles simulent un distributeur de boissons en Algérie : saisonnalité estivale, Ramadan à dates mobiles, promotions, un lancement produit, des ruptures.
 
 | Modèle | Forecast Accuracy | Forecast Bias |
 |---|---|---|
@@ -38,70 +84,37 @@ Projet de **Demand Planning** de bout en bout. Il prévoit les ventes hebdomadai
 | Holt-Winters | 80,6 % | −1,2 % |
 | **Régression** | **89,8 %** | −1,3 % |
 
-![KPI](outputs/kpi_modeles.png)
+- Intégrer **promotions et Ramadan** fait gagner environ 9 points d'accuracy. Les modèles purement historiques recopient les promotions de l'an dernier aux mauvaises dates.
+- Le **nouveau produit** reste difficile à prévoir (72 %, biais de −23 %). Il est signalé en Demand Review.
+- La première cause des forts écarts est la **rupture de stock**, un sujet de Supply Review plus que de prévision.
 
-**Enseignements**
-- Intégrer les **promotions et le Ramadan** fait gagner environ **9 points d'accuracy**. Les modèles purement historiques recopient les promotions de l'an dernier aux mauvaises dates, et le Ramadan avance d'environ 11 jours chaque année.
-- Le **nouveau produit (SKU10, Jus Mangue)** reste difficile à prévoir : 72 % d'accuracy et un biais de −23 %, donc un risque de rupture. Il faut le suivre de près en Demand Review et compléter la prévision avec des produits analogues ou l'avis des commerciaux.
-- La première cause d'écarts forts est la **rupture de stock** : là, c'est le réel qui est faux, pas la prévision. Le problème relève de la Supply Review.
+![Demand Review](docs/apercu_review.png)
 
-![Causes des écarts](outputs/causes_ecarts.png)
-
-## Lancer le projet (démonstration)
+## Ligne de commande (automatisation)
 
 ```bash
-pip install -r requirements.txt
-python src/generer_donnees.py   # crée data/*.csv
-python src/pipeline.py          # crée outputs/*.csv, .xlsx, .png
+python src/pipeline.py                                   # démonstration -> outputs/
+python src/pipeline.py --fichier mes_ventes.xlsx         # vos données   -> resultats/
+python src/pipeline.py --modele                          # crée le modèle Excel
 ```
-
-## Utiliser vos propres données
-
-Le programme fonctionne aussi sur de vraies ventes : un export de caisse, d'ERP ou un fichier Excel tenu à la main.
-
-1. **Préparez un fichier** Excel ou CSV avec au minimum 3 colonnes : `date`, `produit`, `quantite`. Une ligne par vente, par jour ou par semaine : le programme regroupe lui-même par semaine. Les noms de colonnes courants sont reconnus (Date, Jour, Article, Code, SKU, Qté, Quantité, Ventes…).
-   Pour partir d'un modèle :
-   ```bash
-   python src/pipeline.py --modele      # crée modele_mes_donnees.xlsx
-   ```
-   Feuilles facultatives : `produits` (libellé, date de lancement), `promotions` (produit, date_debut, date_fin, remise) et `ruptures` (produit, date). Plus vous renseignez de promotions, plus la régression est précise.
-2. **Lancez** :
-   ```bash
-   python src/pipeline.py --fichier donnees_reelles/mes_ventes.xlsx
-   ```
-   Sous Windows, vous pouvez aussi **glisser le fichier sur `lancer_prevision.bat`**.
-3. **Résultats** dans `resultats/` : le même classeur Excel, les mêmes CSV et graphiques que la démonstration, prêts pour Power BI.
-
-Options : `--horizon 8` (semaines à prévoir, 13 par défaut), `--test 13` (semaines de backtest), `--top 50` (les 50 produits les plus vendus seulement), `--sorties autre_dossier`.
-
-Ce que le programme gère automatiquement :
-- dates au format JJ/MM/AAAA ;
-- semaine en cours incomplète, retirée de l'analyse ;
-- semaines sans vente, comptées comme 0 ;
-- doublons et valeurs négatives ;
-- produits récents, détectés comme lancements ;
-- Ramadan de 2019 à 2030.
-
-Il faut au moins 12 semaines d'historique. Avec 2 ans ou plus, la saisonnalité est bien captée.
-
-> **Confidentialité** : les dossiers `donnees_reelles/` et `resultats/` sont exclus de Git (`.gitignore`). Les données d'un client ou d'un employeur ne partent donc jamais sur GitHub.
+Options : `--horizon 13`, `--test 26`, `--top 50`, `--sorties dossier`. Le guide [Power BI](powerbi/GUIDE_POWERBI.md) explique comment construire un tableau de bord à partir du classeur exporté.
 
 ## Structure
 
 ```
-data/       ventes_hebdo, promotions, calendrier (Ramadan), produits
-src/        generer_donnees.py, pipeline.py, chargement.py (lecture de vos fichiers)
-outputs/    résultats de la démonstration (CSV + Excel pour Power BI, graphiques PNG)
-resultats/  résultats sur VOS données (non publié)
-lancer_prevision.bat   lanceur Windows (glisser-déposer un fichier)
-powerbi/    guide de construction du tableau de bord et mesures DAX
+app.py                    application (interface Streamlit)
+Lancer PREVISION++.bat    lanceur Windows
+src/moteur.py             calculs : nettoyage, modèles, KPI, écarts, alertes
+src/chargement.py         lecture des fichiers Excel / CSV
+src/base.py               historique SQLite (analyses, prévisions validées)
+src/pipeline.py           version ligne de commande
+src/generer_donnees.py    génération des données de démonstration
+data/                     données de démonstration
+outputs/                  résultats de la démonstration
+powerbi/                  guide Power BI et mesures DAX
 ```
 
-## Pistes d'amélioration
-- Backtest glissant (plusieurs origines) plutôt qu'une coupure unique.
-- Modèles supplémentaires : SARIMAX, gradient boosting global, Prophet.
-- Prévision par analogie pour les lancements de produits.
-- Prise en compte de l'Aïd et des vacances scolaires dans le calendrier.
+**Confidentialité :** `donnees_reelles/`, `resultats/` et `prevision.db` sont exclus de Git. Les données réelles restent sur le poste de l'utilisateur.
 
 ---
 Auteur : **Tarek Abdelaziz LEDRA**, ingénieur en Recherche Opérationnelle · [Portfolio](https://tarek-ledra-portfolio.netlify.app) · [GitHub](https://github.com/tarek1921)

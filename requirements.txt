@@ -4,3 +4,5 @@ statsmodels
 scikit-learn
 matplotlib
 openpyxl
+streamlit>=1.50
+altair>=5
