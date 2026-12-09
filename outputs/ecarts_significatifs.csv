@@ -1,0 +1,23 @@
+semaine,code_produit,modele,reel,prevu,rupture,remise,post_promo,ramadan,ecart,ecart_pct,mois,cause_probable,libelle
+2026-11-16,SKU01,Régression,1691.0,4755.0,1,0.0,0.0,0.0,3064.0,1.8119,2026-11,Rupture de stock (ventes contraintes),Soda Cola 1L
+2026-10-05,SKU04,Régression,5854.0,7409.0,0,0.0,1.0,0.0,1555.0,0.2656,2026-10,Creux post-promotion,"Eau minérale 0,5L"
+2026-10-26,SKU04,Régression,3874.0,7122.0,1,0.0,0.0,0.0,3248.0,0.8384,2026-10,Rupture de stock (ventes contraintes),"Eau minérale 0,5L"
+2026-11-30,SKU04,Régression,2932.0,4859.0,1,0.0,0.0,0.0,1927.0,0.6572,2026-11,Rupture de stock (ventes contraintes),"Eau minérale 0,5L"
+2026-09-07,SKU05,Régression,2603.0,3361.0,0,0.0,0.0,0.0,758.0,0.2912,2026-09,Variation de marché / aléatoire,Jus Orange 1L
+2026-10-12,SKU05,Régression,1271.0,3035.0,1,0.0,0.0,0.0,1764.0,1.3879,2026-10,Rupture de stock (ventes contraintes),Jus Orange 1L
+2026-08-17,SKU06,Régression,1388.0,1736.0,0,0.0,0.0,0.0,348.0,0.2507,2026-08,Variation de marché / aléatoire,Jus Pomme 1L
+2026-06-29,SKU09,Régression,2384.0,3281.0,1,0.0,0.0,0.0,897.0,0.3763,2026-06,Rupture de stock (ventes contraintes),Soda Citron 33cl canette
+2026-06-22,SKU10,Régression,3359.0,2091.0,0,0.15,0.0,0.0,-1268.0,-0.3775,2026-06,Promotion (effet mal estimé),Jus Mangue 1L (nouveau)
+2026-06-29,SKU10,Régression,3060.0,1905.0,0,0.15,0.0,0.0,-1155.0,-0.3775,2026-06,Promotion (effet mal estimé),Jus Mangue 1L (nouveau)
+2026-07-06,SKU10,Régression,2077.0,1342.0,0,0.0,1.0,0.0,-735.0,-0.3539,2026-07,Creux post-promotion,Jus Mangue 1L (nouveau)
+2026-07-13,SKU10,Régression,2288.0,1440.0,0,0.0,0.0,0.0,-848.0,-0.3706,2026-07,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-07-20,SKU10,Régression,2217.0,1341.0,0,0.0,0.0,0.0,-876.0,-0.3951,2026-07,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-07-27,SKU10,Régression,2239.0,1274.0,0,0.0,0.0,0.0,-965.0,-0.431,2026-07,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-08-03,SKU10,Régression,2279.0,1237.0,0,0.0,0.0,0.0,-1042.0,-0.4572,2026-08,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-08-10,SKU10,Régression,2565.0,1232.0,0,0.0,0.0,0.0,-1333.0,-0.5197,2026-08,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-08-17,SKU10,Régression,2170.0,1257.0,0,0.0,0.0,0.0,-913.0,-0.4207,2026-08,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-08-24,SKU10,Régression,2859.0,1451.0,0,0.15,0.0,0.0,-1408.0,-0.4925,2026-08,Promotion (effet mal estimé),Jus Mangue 1L (nouveau)
+2026-08-31,SKU10,Régression,2617.0,1537.0,0,0.15,0.0,0.0,-1080.0,-0.4127,2026-08,Promotion (effet mal estimé),Jus Mangue 1L (nouveau)
+2026-09-07,SKU10,Régression,1972.0,1273.0,0,0.0,1.0,0.0,-699.0,-0.3545,2026-09,Creux post-promotion,Jus Mangue 1L (nouveau)
+2026-09-14,SKU10,Régression,2316.0,1600.0,0,0.0,0.0,0.0,-716.0,-0.3092,2026-09,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)
+2026-09-21,SKU10,Régression,2317.0,1719.0,0,0.0,0.0,0.0,-598.0,-0.2581,2026-09,Variation de marché / aléatoire,Jus Mangue 1L (nouveau)

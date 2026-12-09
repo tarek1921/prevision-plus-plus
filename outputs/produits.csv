@@ -1,0 +1,11 @@
+code_produit,libelle,famille,date_lancement
+SKU01,Soda Cola 1L,Soda,
+SKU02,Soda Orange 1L,Soda,
+SKU03,"Eau minérale 1,5L",Eau,
+SKU04,"Eau minérale 0,5L",Eau,
+SKU05,Jus Orange 1L,Jus,
+SKU06,Jus Pomme 1L,Jus,
+SKU07,Boisson énergétique 25cl,Énergétique,
+SKU08,Thé glacé 50cl,Thé,
+SKU09,Soda Citron 33cl canette,Soda,
+SKU10,Jus Mangue 1L (nouveau),Jus,2025-09-01

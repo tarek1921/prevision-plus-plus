@@ -1,0 +1,131 @@
+semaine,code_produit,modele,prevu,libelle
+2026-12-07,SKU01,Régression,4244.0,Soda Cola 1L
+2026-12-14,SKU01,Régression,4118.0,Soda Cola 1L
+2026-12-21,SKU01,Régression,6123.0,Soda Cola 1L
+2026-12-28,SKU01,Régression,6032.0,Soda Cola 1L
+2027-01-04,SKU01,Régression,3350.0,Soda Cola 1L
+2027-01-11,SKU01,Régression,3943.0,Soda Cola 1L
+2027-01-18,SKU01,Régression,3953.0,Soda Cola 1L
+2027-01-25,SKU01,Régression,3997.0,Soda Cola 1L
+2027-02-01,SKU01,Régression,4074.0,Soda Cola 1L
+2027-02-08,SKU01,Régression,5058.0,Soda Cola 1L
+2027-02-15,SKU01,Régression,5226.0,Soda Cola 1L
+2027-02-22,SKU01,Régression,5427.0,Soda Cola 1L
+2027-03-01,SKU01,Régression,5658.0,Soda Cola 1L
+2026-12-07,SKU02,Régression,2260.0,Soda Orange 1L
+2026-12-14,SKU02,Régression,2165.0,Soda Orange 1L
+2026-12-21,SKU02,Régression,2090.0,Soda Orange 1L
+2026-12-28,SKU02,Régression,2875.0,Soda Orange 1L
+2027-01-04,SKU02,Régression,2876.0,Soda Orange 1L
+2027-01-11,SKU02,Régression,1750.0,Soda Orange 1L
+2027-01-18,SKU02,Régression,2004.0,Soda Orange 1L
+2027-01-25,SKU02,Régression,2021.0,Soda Orange 1L
+2027-02-01,SKU02,Régression,2060.0,Soda Orange 1L
+2027-02-08,SKU02,Régression,3529.0,Soda Orange 1L
+2027-02-15,SKU02,Régression,3662.0,Soda Orange 1L
+2027-02-22,SKU02,Régression,2361.0,Soda Orange 1L
+2027-03-01,SKU02,Régression,2844.0,Soda Orange 1L
+2026-12-07,SKU03,Régression,9252.0,"Eau minérale 1,5L"
+2026-12-14,SKU03,Régression,6332.0,"Eau minérale 1,5L"
+2026-12-21,SKU03,Régression,6936.0,"Eau minérale 1,5L"
+2026-12-28,SKU03,Régression,6786.0,"Eau minérale 1,5L"
+2027-01-04,SKU03,Régression,6792.0,"Eau minérale 1,5L"
+2027-01-11,SKU03,Régression,6724.0,"Eau minérale 1,5L"
+2027-01-18,SKU03,Régression,6737.0,"Eau minérale 1,5L"
+2027-01-25,SKU03,Régression,9065.0,"Eau minérale 1,5L"
+2027-02-01,SKU03,Régression,9289.0,"Eau minérale 1,5L"
+2027-02-08,SKU03,Régression,6894.0,"Eau minérale 1,5L"
+2027-02-15,SKU03,Régression,8140.0,"Eau minérale 1,5L"
+2027-02-22,SKU03,Régression,8545.0,"Eau minérale 1,5L"
+2027-03-01,SKU03,Régression,9011.0,"Eau minérale 1,5L"
+2026-12-07,SKU04,Régression,4519.0,"Eau minérale 0,5L"
+2026-12-14,SKU04,Régression,4222.0,"Eau minérale 0,5L"
+2026-12-21,SKU04,Régression,3986.0,"Eau minérale 0,5L"
+2026-12-28,SKU04,Régression,3815.0,"Eau minérale 0,5L"
+2027-01-04,SKU04,Régression,3819.0,"Eau minérale 0,5L"
+2027-01-11,SKU04,Régression,3714.0,"Eau minérale 0,5L"
+2027-01-18,SKU04,Régression,3678.0,"Eau minérale 0,5L"
+2027-01-25,SKU04,Régression,4599.0,"Eau minérale 0,5L"
+2027-02-01,SKU04,Régression,4724.0,"Eau minérale 0,5L"
+2027-02-08,SKU04,Régression,3511.0,"Eau minérale 0,5L"
+2027-02-15,SKU04,Régression,4293.0,"Eau minérale 0,5L"
+2027-02-22,SKU04,Régression,4604.0,"Eau minérale 0,5L"
+2027-03-01,SKU04,Régression,4978.0,"Eau minérale 0,5L"
+2026-12-07,SKU05,Régression,2462.0,Jus Orange 1L
+2026-12-14,SKU05,Régression,2406.0,Jus Orange 1L
+2026-12-21,SKU05,Régression,2359.0,Jus Orange 1L
+2026-12-28,SKU05,Régression,2322.0,Jus Orange 1L
+2027-01-04,SKU05,Régression,2323.0,Jus Orange 1L
+2027-01-11,SKU05,Régression,2298.0,Jus Orange 1L
+2027-01-18,SKU05,Régression,2582.0,Jus Orange 1L
+2027-01-25,SKU05,Régression,2585.0,Jus Orange 1L
+2027-02-01,SKU05,Régression,2051.0,Jus Orange 1L
+2027-02-08,SKU05,Régression,3666.0,Jus Orange 1L
+2027-02-15,SKU05,Régression,3735.0,Jus Orange 1L
+2027-02-22,SKU05,Régression,3822.0,Jus Orange 1L
+2027-03-01,SKU05,Régression,3924.0,Jus Orange 1L
+2026-12-07,SKU06,Régression,1272.0,Jus Pomme 1L
+2026-12-14,SKU06,Régression,1255.0,Jus Pomme 1L
+2026-12-21,SKU06,Régression,1437.0,Jus Pomme 1L
+2026-12-28,SKU06,Régression,1431.0,Jus Pomme 1L
+2027-01-04,SKU06,Régression,1050.0,Jus Pomme 1L
+2027-01-11,SKU06,Régression,1237.0,Jus Pomme 1L
+2027-01-18,SKU06,Régression,1243.0,Jus Pomme 1L
+2027-01-25,SKU06,Régression,1253.0,Jus Pomme 1L
+2027-02-01,SKU06,Régression,1266.0,Jus Pomme 1L
+2027-02-08,SKU06,Régression,2151.0,Jus Pomme 1L
+2027-02-15,SKU06,Régression,2181.0,Jus Pomme 1L
+2027-02-22,SKU06,Régression,1625.0,Jus Pomme 1L
+2027-03-01,SKU06,Régression,1942.0,Jus Pomme 1L
+2026-12-07,SKU07,Régression,1760.0,Boisson énergétique 25cl
+2026-12-14,SKU07,Régression,1731.0,Boisson énergétique 25cl
+2026-12-21,SKU07,Régression,1712.0,Boisson énergétique 25cl
+2026-12-28,SKU07,Régression,1702.0,Boisson énergétique 25cl
+2027-01-04,SKU07,Régression,2322.0,Boisson énergétique 25cl
+2027-01-11,SKU07,Régression,2321.0,Boisson énergétique 25cl
+2027-01-18,SKU07,Régression,1541.0,Boisson énergétique 25cl
+2027-01-25,SKU07,Régression,1733.0,Boisson énergétique 25cl
+2027-02-01,SKU07,Régression,1761.0,Boisson énergétique 25cl
+2027-02-08,SKU07,Régression,1205.0,Boisson énergétique 25cl
+2027-02-15,SKU07,Régression,1235.0,Boisson énergétique 25cl
+2027-02-22,SKU07,Régression,1268.0,Boisson énergétique 25cl
+2027-03-01,SKU07,Régression,1305.0,Boisson énergétique 25cl
+2026-12-07,SKU08,Régression,964.0,Thé glacé 50cl
+2026-12-14,SKU08,Régression,899.0,Thé glacé 50cl
+2026-12-21,SKU08,Régression,588.0,Thé glacé 50cl
+2026-12-28,SKU08,Régression,652.0,Thé glacé 50cl
+2027-01-04,SKU08,Régression,653.0,Thé glacé 50cl
+2027-01-11,SKU08,Régression,636.0,Thé glacé 50cl
+2027-01-18,SKU08,Régression,631.0,Thé glacé 50cl
+2027-01-25,SKU08,Régression,637.0,Thé glacé 50cl
+2027-02-01,SKU08,Régression,654.0,Thé glacé 50cl
+2027-02-08,SKU08,Régression,1029.0,Thé glacé 50cl
+2027-02-15,SKU08,Régression,1090.0,Thé glacé 50cl
+2027-02-22,SKU08,Régression,699.0,Thé glacé 50cl
+2027-03-01,SKU08,Régression,877.0,Thé glacé 50cl
+2026-12-07,SKU09,Régression,1249.0,Soda Citron 33cl canette
+2026-12-14,SKU09,Régression,1678.0,Soda Citron 33cl canette
+2026-12-21,SKU09,Régression,1617.0,Soda Citron 33cl canette
+2026-12-28,SKU09,Régression,1006.0,Soda Citron 33cl canette
+2027-01-04,SKU09,Régression,1119.0,Soda Citron 33cl canette
+2027-01-11,SKU09,Régression,1105.0,Soda Citron 33cl canette
+2027-01-18,SKU09,Régression,1106.0,Soda Citron 33cl canette
+2027-01-25,SKU09,Régression,1121.0,Soda Citron 33cl canette
+2027-02-01,SKU09,Régression,1150.0,Soda Citron 33cl canette
+2027-02-08,SKU09,Régression,1702.0,Soda Citron 33cl canette
+2027-02-15,SKU09,Régression,1781.0,Soda Citron 33cl canette
+2027-02-22,SKU09,Régression,1374.0,Soda Citron 33cl canette
+2027-03-01,SKU09,Régression,1622.0,Soda Citron 33cl canette
+2026-12-07,SKU10,Régression,1685.0,Jus Mangue 1L (nouveau)
+2026-12-14,SKU10,Régression,1882.0,Jus Mangue 1L (nouveau)
+2026-12-21,SKU10,Régression,1880.0,Jus Mangue 1L (nouveau)
+2026-12-28,SKU10,Régression,1453.0,Jus Mangue 1L (nouveau)
+2027-01-04,SKU10,Régression,1680.0,Jus Mangue 1L (nouveau)
+2027-01-11,SKU10,Régression,1697.0,Jus Mangue 1L (nouveau)
+2027-01-18,SKU10,Régression,1722.0,Jus Mangue 1L (nouveau)
+2027-01-25,SKU10,Régression,1754.0,Jus Mangue 1L (nouveau)
+2027-02-01,SKU10,Régression,2179.0,Jus Mangue 1L (nouveau)
+2027-02-08,SKU10,Régression,2798.0,Jus Mangue 1L (nouveau)
+2027-02-15,SKU10,Régression,2035.0,Jus Mangue 1L (nouveau)
+2027-02-22,SKU10,Régression,2408.0,Jus Mangue 1L (nouveau)
+2027-03-01,SKU10,Régression,2465.0,Jus Mangue 1L (nouveau)

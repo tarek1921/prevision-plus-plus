@@ -1,0 +1,14 @@
+code_produit,type,message,detail,libelle
+SKU10,Risque,Sous-prévision : risque de rupture,Bias -23.0%,Jus Mangue 1L (nouveau)
+SKU10,Risque,"Prévision peu fiable, à revoir en Demand Review",Accuracy 72.2%,Jus Mangue 1L (nouveau)
+SKU01,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,2 semaine(s) de promo,Soda Cola 1L
+SKU02,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,4 semaine(s) de promo,Soda Orange 1L
+SKU03,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,3 semaine(s) de promo,"Eau minérale 1,5L"
+SKU04,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,2 semaine(s) de promo,"Eau minérale 0,5L"
+SKU05,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,2 semaine(s) de promo,Jus Orange 1L
+SKU06,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,4 semaine(s) de promo,Jus Pomme 1L
+SKU07,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,2 semaine(s) de promo,Boisson énergétique 25cl
+SKU08,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,4 semaine(s) de promo,Thé glacé 50cl
+SKU09,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,4 semaine(s) de promo,Soda Citron 33cl canette
+SKU10,Opportunité,Promotion planifiée sur l'horizon : à valider avec Sales/Marketing,4 semaine(s) de promo,Jus Mangue 1L (nouveau)
+TOUS,Opportunité,"Ramadan dans l'horizon : pic attendu sur les jus, baisse sur l'énergétique",à partir de la semaine du 08/02/2027,Tous les produits
